@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Jerry Cute</title>
+
+<style>
+body{
+    text-align:center;
+    font-family:Arial;
+    background:black;
+    color:white;
+    overflow:hidden;
+}
+
+#trigger{
+    font-size:40px;
+    cursor:pointer;
+    margin-top:200px;
+}
+
+.spam-img{
+    position:absolute;
+    width:120px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1 id="trigger">Jerry cute</h1>
+
+<audio id="song" src="song.mp3"></audio>
+
+<script>
+
+const trigger = document.getElementById("trigger")
+const song = document.getElementById("song")
+
+trigger.onclick = function(){
+
+    song.play()
+
+    setInterval(()=>{
+        
+        const img = document.createElement("img")
+        img.src = "image.png"
+        img.className = "spam-img"
+
+        img.style.left = Math.random()*window.innerWidth + "px"
+        img.style.top = Math.random()*window.innerHeight + "px"
+
+        document.body.appendChild(img)
+
+    },100)
+
+}
+
+</script>
+
+</body>
+</html>
